@@ -47,7 +47,8 @@
 
       <sensor name="imu_sensor" type="imu">
         <always_on>true</always_on>
-        <update_rate>200</update_rate>
+        <!-- >= 1/max_step_size of the world: a slower IMU skips physics steps and misreads the landing shock (bug_record 1.42) -->
+        <update_rate>1000</update_rate>
         <imu>
           <enable_orientation>true</enable_orientation>
           <angular_velocity>
